@@ -57,6 +57,9 @@ const Projects = () => {
         const matchSearch = item.title.toLowerCase().includes(search.toLowerCase())
         const matchFilter = filter ? item.tech.includes(filter) : true
         return matchSearch && matchFilter
+
+
+        const goToLink = window.location.href = projects.link
     })
 
     return (
@@ -92,7 +95,8 @@ const Projects = () => {
                 {filteredProjects.map(item => (
                     <div
                         key={item.id}
-                        className='bg-[#111] rounded-xl overflow-hidden shadow-lg hover:scale-105 transition'
+                        onClick={() => window.open(item.link, "_blank")}
+                        className='cursor-pointer bg-[#111] rounded-xl overflow-hidden shadow-lg hover:scale-105 transition'
                     >
                         <img
                             src={item.img}
